@@ -108,7 +108,7 @@ export default function Home() {
   return (
     <main className="wrap">
       <header className="top">
-        <a className="back" href="https://andyzhang666666.github.io/#projects">
+        <a className="back" href="/works/#project-bankroll">
           ← Andy 的作品
         </a>
         <h1>Bankroll · 波动实验室</h1>

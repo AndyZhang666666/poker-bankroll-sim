@@ -416,3 +416,6 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+.trace-note{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-variant-numeric:tabular-nums;border-left:3px solid #88482b;font-size:13px;line-height:1.6;padding-left:12px;margin:12px 0}
+.trace-note span{color:#804129}
