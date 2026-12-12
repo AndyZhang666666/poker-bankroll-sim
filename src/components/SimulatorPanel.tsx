@@ -132,7 +132,7 @@ export default function SimulatorPanel({
             buyIn={resultParams.buyIn}
           />
           <p className="tiny">
-            灰线是前 10 条样本；蓝带是每个时点的 10%–90%
+            棕线从前 10 条合成样本中选取，圆点标记首次达标（若有）和终点，灰线为其余样本。蓝带是每个时点的 10%–90%
             分位，不是某条真实轨迹，也不是均值的置信区间。
           </p>
         </section>

@@ -39,6 +39,12 @@ export default function BankrollChart({
   buyIn,
 }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
+  // Prefer an actual path that touches the target and falls back. Never synthesize a crossing.
+  const example=samplePaths.findIndex(path => path.some(v=>v>=target) && path[path.length-1]<target);
+  const traceIndex=example>=0?example:0;
+  const trace=samplePaths[traceIndex] || [];
+  const first=trace.findIndex(n=>n>=target);
+  const last=trace.length-1;
   useEffect(() => {
     if (!ref.current) return;
     const labels = medianPath.map((_, i) => String(i));
@@ -65,9 +71,12 @@ export default function BankrollChart({
           ...samplePaths.map((p, i) => ({
             label: `路径 ${i + 1}`,
             data: p,
-            borderColor: "rgba(110,125,140,.22)",
-            borderWidth: 1,
-            pointRadius: 0,
+            borderColor: i===traceIndex?"#88482b":"rgba(110,125,140,.22)",
+            borderWidth: i===traceIndex?1.8:1,
+            pointRadius: i===traceIndex?p.map((_,j)=>j===first||j===last?4.5:0):0,
+            pointBackgroundColor: i===traceIndex?p.map((v,j)=>j===first||v>=target?"#196848":"#9c3d2a"):"#899795",
+            pointBorderWidth:0,
+            order:i===traceIndex?-1:1,
             tension: 0,
           })),
           {
@@ -143,8 +152,14 @@ export default function BankrollChart({
       },
     });
     return () => chart.destroy();
-  }, [samplePaths, medianPath, p10Path, p90Path, target, buyIn]);
+  }, [samplePaths, medianPath, p10Path, p90Path, target, buyIn,traceIndex,first,last]);
   return (
+    <>
+    {last>=0&&<div className="trace-note" aria-live="polite">
+      <span>路径 {traceIndex+1}{example>=0?' · 取先达标后回落的一条':' · 取首条样本'}</span>
+      <b>{first>=0?'第 '+first+' 场首次达标':'全程未达标'}</b>
+      <b>终点 {Math.round(trace[last]).toLocaleString()} · {trace[last]>=target?'仍达标':'未达标'}</b>
+    </div>}
     <div className={styles.chartWrap}>
       <canvas
         ref={ref}
@@ -152,5 +167,6 @@ export default function BankrollChart({
         aria-label="资金轨迹、中位数和逐场10%至90%分位带；完整摘要见下方表格。"
       />
     </div>
+    </>
   );
 }
