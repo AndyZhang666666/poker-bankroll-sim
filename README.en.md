@@ -2,9 +2,11 @@
 
 [中文](README.md) · [Project index](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.en.md) · [Live demo](https://andyzhang666666.github.io/poker-bankroll-sim/)
 
-Is reaching a target once the same as finishing above it?
+**A path reaches 20,000 and ends at 18,000. Did it succeed?**
 
-## Product decisions
+It counts once for “ever reached” and zero for “finished above.” Reproduce the two measures with seed `20260914`, start 10,000, target 20,000, step 500, win assumption 52% and volatility 10. Compare the same 1,000 paths over at most 500 rounds each. Units are synthetic and 18,000 is an illustrative endpoint.
+
+## Three distinct events
 
 - Retain the balance when a path cannot fund another step.
 - Report stopping, ever reaching a target and terminal success separately.
